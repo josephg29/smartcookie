@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('/fonts/Monocraft.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #fafafa;
+  --color-surface: #f4f4f4;
+  --color-fg: #111111;
+  --color-fg-muted: #888888;
+  --color-fg-dim: #bbbbbb;
+  --color-border: #dddddd;
+  --color-border-strong: #111111;
+  --color-accent: #111111;
+  --color-accent-soft: #f0f0f0;
+  --color-destructive: #c4452d;
+
+  --font-sans: 'Monocraft', 'Courier New', monospace;
+  --font-mono: 'Monocraft', 'Courier New', monospace;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+*:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle 28px grid (paradime brutalist touch) */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* — Animations (kept only what supports the rain) — */
+
+@keyframes shimmer {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes pixelDrop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg));
+    opacity: 0;
+  }
+  6% { opacity: 1; }
+  88% { opacity: 1; }
+  100% {
+    transform: translate3d(var(--drift, 0px), calc(100vh + 80px), 0) rotate(var(--rot-end, 360deg));
+    opacity: 0;
+  }
+}
+
+.animate-shimmer { animation: shimmer 200ms linear both; }
+
+/* — Custom slider (paradime brutalist style) — */
+
+.slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+}
+.slider-input::-webkit-slider-runnable-track {
+  height: 32px;
+  background: transparent;
+}
+.slider-input::-moz-range-track {
+  height: 32px;
+  background: transparent;
+}
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: #111;
+  border: none;
+  cursor: grab;
+  margin-top: 9px;
+  transition: transform 80ms linear;
+}
+.slider-input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: #111;
+  border: none;
+  cursor: grab;
+  transition: transform 80ms linear;
+}
+.slider-input:hover::-webkit-slider-thumb,
+.slider-input:hover::-moz-range-thumb {
+  transform: scale(1.3);
+}
+.slider-input:active::-webkit-slider-thumb,
+.slider-input:active::-moz-range-thumb {
+  cursor: grabbing;
+  transform: scale(1.4);
+}
+
+/* Subtle scrollbar */
+.studio-scroll::-webkit-scrollbar { width: 4px; }
+.studio-scroll::-webkit-scrollbar-track { background: transparent; }
+.studio-scroll::-webkit-scrollbar-thumb { background: #111; }
+
+/* Brutalist invert hover */
+.invert-hover {
+  transition: background 100ms linear, color 100ms linear;
+}
+.invert-hover:hover {
+  background: #111;
+  color: #fafafa;
+}
+
+/* Hard-edged button base */
+.btn-hard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #111;
+  background: transparent;
+  color: #111;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background 100ms linear, color 100ms linear;
+}
+.btn-hard:hover {
+  background: #111;
+  color: #fafafa;
+}
+.btn-hard:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.btn-hard:disabled:hover {
+  background: transparent;
+  color: #111;
+}
+
+/* Print */
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .grid-bg { display: none !important; }
+}
